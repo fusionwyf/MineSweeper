@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# MineSweeper (React + TypeScript + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A classic Minesweeper game built with **React 19**, **TypeScript**, and **Vite**. This project is a small playable demo featuring:
 
-Currently, two official plugins are available:
+- ✅ Classic Minesweeper gameplay (reveal cells, place flags)
+- ✅ First-click safe: mines are placed after the first move
+- ✅ Recursive reveal (empty cells open neighbors)
+- ✅ Win / lose game state and overlay
+- ✅ Difficulty presets (Easy / Medium / Hard)
+- ✅ Responsive grid layout using CSS variables
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Install dependencies
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Run development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Open the URL shown in the terminal (usually http://localhost:5173).
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview production build locally
+
+```bash
+npm run preview
+```
+
+### Lint (ESLint)
+
+```bash
+npm run lint
+```
+
+---
+
+## 🧠 How the game works
+
+The core game logic lives in `src/gameLogic.ts`. The app tracks state using a 2D `Cell[][]` board where each cell stores:
+
+- `isMine`
+- `isRevealed`
+- `isFlagged`
+- `adjacentMines`
+
+Mines are placed only after the first click to guarantee the first revealed cell is never a mine.
+
+---
+
+## 🧩 Project Structure
+
+- `src/App.tsx` – Main game component and state orchestration
+- `src/components/Board.tsx` – Grid layout and cell rendering
+- `src/components/Cell.tsx` – Individual cell UI + click handlers
+- `src/components/GameHeader.tsx` – Mine counter, timer, restart button
+- `src/components/GameOverlay.tsx` – Win/Lose overlay
+- `src/types.ts` – Type definitions and difficulty settings
+
+---
+
+## 🧪 Development Notes
+
+- The game uses shallow state updates (e.g., `setBoard([...board])`) after mutating nested cell objects.
+- CSS uses custom properties like `--cols` and `--rows` to make the grid responsive.
+
+---
+
+## 💡 Ideas / Next Enhancements
+
+- Add sound effects and animations
+- Add custom board size/mine count input
+- Add leaderboards and best-time tracking
+- Add touch-friendly controls for mobile
+
+---
+
+## 📄 License
+
+This project is provided as-is (no license specified). Feel free to use it for learning or as a starting point.
