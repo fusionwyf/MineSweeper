@@ -1,0 +1,23 @@
+/* Board.css - Modern board styles */
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 9), 40px);
+    grid-template-rows: repeat(var(--rows, 9), 40px);
+    gap: 4px;
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    padding: 16px;
+    border-radius: 16px;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 480px) {
+    .board {
+        grid-template-columns: repeat(var(--cols, 9), 32px);
+        grid-template-rows: repeat(var(--rows, 9), 32px);
+        gap: 3px;
+        padding: 10px;
+    }
+}

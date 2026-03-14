@@ -1,0 +1,232 @@
+/* App.css - Modern Mine Sweeper Styles */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background-attachment: fixed;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: transparent;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 20px rgba(102, 126, 234, 0.5);
+}
+
+/* Cell Styles */
+.cell {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(145deg, #2d2d44 0%, #1e1e30 100%);
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s ease;
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.cell:hover::before {
+    opacity: 1;
+}
+
+.cell:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.cell:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Hidden cell (unrevealed) */
+.cell.hidden {
+    background: linear-gradient(145deg, #3d3d5c 0%, #2a2a40 100%);
+}
+
+.cell.hidden.flagged {
+    background: linear-gradient(145deg, #3d3d5c 0%, #2a2a40 100%);
+}
+
+.cell.flagged::after {
+    content: '🚩';
+    font-size: 1.2rem;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Revealed cell */
+.cell.revealed {
+    background: linear-gradient(145deg, #1e1e30 0%, #151520 100%);
+    cursor: default;
+    transform: none;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.cell.revealed::before {
+    display: none;
+}
+
+/* Number colors - modern palette */
+.cell.number-1 { color: #4fc3f7; text-shadow: 0 0 10px rgba(79, 195, 247, 0.5); }
+.cell.number-2 { color: #81c784; text-shadow: 0 0 10px rgba(129, 199, 132, 0.5); }
+.cell.number-3 { color: #e57373; text-shadow: 0 0 10px rgba(229, 115, 115, 0.5); }
+.cell.number-4 { color: #ba68c8; text-shadow: 0 0 10px rgba(186, 104, 200, 0.5); }
+.cell.number-5 { color: #ffb74d; text-shadow: 0 0 10px rgba(255, 183, 77, 0.5); }
+.cell.number-6 { color: #4dd0e1; text-shadow: 0 0 10px rgba(77, 208, 225, 0.5); }
+.cell.number-7 { color: #90a4ae; text-shadow: 0 0 10px rgba(144, 164, 174, 0.5); }
+.cell.number-8 { color: #b0bec5; text-shadow: 0 0 10px rgba(176, 190, 197, 0.5); }
+
+/* Mine cell */
+.cell.mine {
+    background: linear-gradient(145deg, #e53935 0%, #c62828 100%);
+    animation: mine-explode 0.5s ease-out;
+}
+
+.cell.mine::after {
+    content: '💣';
+    font-size: 1.4rem;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Animations */
+@keyframes mine-explode {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px 10px rgba(229, 57, 53, 0.5);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(229, 57, 53, 0);
+    }
+}
+
+@keyframes cell-reveal {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.cell.revealed:not(.mine) {
+    animation: cell-reveal 0.2s ease-out;
+}
+
+/* Flagged animation */
+@keyframes flag-place {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+.cell.flagged:not(.revealed)::after {
+    animation: flag-place 0.3s ease-out;
+}
+
+/* Win celebration */
+@keyframes win-celebrate {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.05) rotate(-2deg);
+    }
+    75% {
+        transform: scale(1.05) rotate(2deg);
+    }
+}
+
+.cell.revealed.win-celebrate {
+    animation: win-celebrate 0.5s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .cell {
+        width: 32px;
+        height: 32px;
+        font-size: 1.1rem;
+        border-radius: 6px;
+    }
+
+    .cell.flagged::after,
+    .cell.mine::after {
+        font-size: 1rem;
+    }
+}
+
+/* Focus states for accessibility */
+.cell:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+.cell:focus:not(:focus-visible) {
+    outline: none;
+}
